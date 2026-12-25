@@ -1,5 +1,6 @@
 package com.example.cliniquex.model
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 
 @Entity
@@ -11,5 +12,9 @@ class Doctor(
 
     var fullName: String = "",
     var specialty: String = "",
-    var phone: String = ""
+    var phone: String = "",
+
+    @get:JsonIgnore
+    @OneToMany(mappedBy = "doctor")
+    var appointments: MutableList<Appointment> = mutableListOf()
 )

@@ -1,5 +1,6 @@
 package com.example.cliniquex.model
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 import java.time.LocalDate
 
@@ -12,5 +13,9 @@ class Patient(
 
     var fullName: String = "",
     var birthDate: LocalDate? = null,
-    var phone: String = ""
+    var phone: String = "",
+
+    @get:JsonIgnore
+    @OneToMany(mappedBy = "patient")
+    var appointments: MutableList<Appointment> = mutableListOf()
 )
